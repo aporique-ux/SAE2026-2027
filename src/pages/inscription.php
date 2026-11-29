@@ -1,4 +1,11 @@
 <?php include "../parts/top.php";  ?>
+<?php   
+$code = '';
+for ($i = 0; $i < 6; $i++) {
+    $code .= chr(random_int(65, 90));  
+}
+$_SESSION['captcha'] = $code;
+?>
 
     <main>
         <section>
@@ -16,6 +23,9 @@
 
                     <label for="mdp2">Confirmer le mot de passe</label>
                     <input id="mdp2" name="mdp2" type="password" required>
+
+                    <label for="captcha">Recopiez ce code : <strong><?= $code ?></strong></label>
+                    <input id="captcha" name="captcha" type="text" maxlength="6" autocomplete="off" required> 
 
                     <button type="submit">Créer mon compte</button>
                 </form>
@@ -38,6 +48,8 @@
                 $message = "L'adresse mail n'est pas valide";
             } elseif ($erreur == 'weak_psw'){
                 $message = "Mot de passe trop faible, le mdp doit contenir au moin une lettre maj, une lettre min, un chiffre, un charactére spécial et doit faire à minimat 8 charactéres.";
+            } elseif ($erreur == 'captcha') { 
+                $message = "Code de vérification incorrect.";  
             }else {
                 $message = "Une erreur est survenue.";
             }
