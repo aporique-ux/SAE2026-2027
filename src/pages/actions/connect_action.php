@@ -1,28 +1,33 @@
 <?php 
+session_start();   
 
-if (isset($_POST['login'] ) && isset($_POST['mdp'])) {
+if (isset($_POST['login'] ) && isset($_POST['mdp']) && isset($_POST['captcha'])) {  
+
+  
+    $bon = isset($_SESSION['captcha']) && strtoupper(trim($_POST['captcha'])) == $_SESSION['captcha'];
+    unset($_SESSION['captcha']);   
+    if (!$bon) {
+        header("Location: ../connexion.php?error=captcha");
+        exit;
+    }
+
     
     $login = $_POST['login'];
     $password = md5($_POST['mdp']); 
      
     if ($login == 'adminweb' && $_POST['mdp'] == 'adminweb'){
-        session_start();
         $_SESSION['login'] = $login;
         $_SESSION['password'] = $password;
         header('Location: ../adminweb.php');
         exit;
     }
     if ($login == 'adminsys' && $_POST['mdp'] == 'adminsys'){
-        session_start();
         $_SESSION['login'] = $login;
         $_SESSION['password'] = $password;
         header("Location: ../adminsys.php");
         exit;
     }
 
-
-
-    
     try { 
         $connexion=mysqli_connect("localhost","admin","SAE26");
         $base = "SAE";
@@ -35,12 +40,12 @@ if (isset($_POST['login'] ) && isset($_POST['mdp'])) {
         $stmt->execute();
         $result = $stmt->get_result();
         $nom = $result->fetch_assoc();
-    } catch (mysqli_sql_exception $erreur) {   // AJOUT
-        header("Location: ../connexion.php?error=bdd");   // AJOUT
-        exit;   // AJOUT
-    }   // AJOUT
+    } catch (mysqli_sql_exception $erreur) {
+        header("Location: ../connexion.php?error=bdd");   
+        exit;   
+    } 
     if ($nom['mail'] ==  $login){
-        session_start();
+ 
         $_SESSION['login'] = $nom['nom'];
         $_SESSION['password'] = $password;
         header('Location: ../user.php');
