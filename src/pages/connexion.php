@@ -1,5 +1,11 @@
 <?php include "../parts/top.php";  ?>
-
+<?php
+$code = '';
+for ($i = 0; $i < 6; $i++) {
+    $code .= chr(random_int(65, 90));   // 65 = A, 90 = Z
+}
+$_SESSION['captcha'] = $code;
+?>
     <main>
         <section>
             <article>
@@ -12,6 +18,10 @@
                     <input id="mdp" name="mdp" type="password" required>
 
                     <button type="submit">Se connecter</button>
+                    
+                    <label for="captcha">Recopiez ce code : <strong><?= $code ?></strong></label> 
+                    <input id="captcha" name="captcha" type="text" maxlength="6" autocomplete="off" required>   
+                    
                 </form>
                 <p>Pas encore de compte ? <a href="inscription.php">Créer un compte</a></p>
                 <p><a href="mdp_oublie.php">Mot de passe oublié ?</a></p>   <!-- AJOUT -->
@@ -29,6 +39,8 @@
                 $message = "Vous devez être connecté pour accéder à cette page.";
             } elseif ($erreur == 'bdd') {
                 $message = "Problème technique, veuillez réessayer plus tard.";
+            } elseif ($erreur == 'captcha') {   
+                $message = "Code de vérification incorrect.";  
             } else {
                 $message = "Une erreur est survenue.";
             }
