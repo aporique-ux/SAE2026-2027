@@ -16,11 +16,11 @@ $_SESSION['captcha'] = $code;
 
                     <label for="mdp">Mot de passe</label>
                     <input id="mdp" name="mdp" type="password" required>
-
-                    <button type="submit">Se connecter</button>
                     
-                    <label for="captcha">Recopiez ce code : <strong><?= $code ?></strong></label> 
-                    <input id="captcha" name="captcha" type="text" maxlength="6" autocomplete="off" required>   
+                    <label for="captcha">Recopiez ce code : <strong><?= $code ?></strong></label>
+                    <input id="captcha" name="captcha" type="text" maxlength="6" autocomplete="off" required>
+                    
+                    <button type="submit">Se connecter</button>  
                     
                 </form>
                 <p>Pas encore de compte ? <a href="inscription.php">Créer un compte</a></p>
