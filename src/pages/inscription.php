@@ -1,10 +1,13 @@
 <?php include "../parts/top.php";  ?>
-<?php   
-$code = '';
-for ($i = 0; $i < 6; $i++) {
-    $code .= chr(random_int(65, 90));  
+<?php   //on ne crée un code que s'il n'y en a pas déjà un
+if (!isset($_SESSION['captcha'])) {
+    $code = '';
+    for ($i = 0; $i < 6; $i++) {
+        $code .= chr(random_int(65, 90));   // 65 = A, 90 = Z
+    }
+    $_SESSION['captcha'] = $code;
 }
-$_SESSION['captcha'] = $code;
+$code = $_SESSION['captcha'];   //on affiche toujours le code de la session
 ?>
 
     <main>
