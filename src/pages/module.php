@@ -3,11 +3,11 @@
 
     <main>
         <section>
-            <img src="./images/Carte IUT.png" alt="Carte IUT" usemap="#IUTmap">
+            <img src="../images/Carte IUT.png" alt="Carte IUT" usemap="#IUTmap">
             <map name="IUTmap">
-                <area alt="BA3" title="BA3" onclick="" coords="362,93,725,285" shape="rect">
                 <area alt="BA1" title="BA1" onclick="" coords="245,97,285,253" shape="rect">
                 <area alt="BA2" title="BA2" onclick="" coords="232,255,360,256,358,381,282,381,283,291,235,290" shape="poly">
+                <area alt="BA3" title="BA3" onclick="" coords="362,93,725,285" shape="rect">
                 <area alt="BA4" title="BA4" onclick="" coords="72,457,218,465,221,393,168,390,156,379,141,380,99,389" shape="poly">
                 <area alt="BA5" title="BA5" onclick="" coords="480,340,480,376,534,379,532,424,669,429,670,383,621,375,620,345" shape="poly">
                 <area alt="BA6" title="BA6" onclick="" coords="420,434,60" shape="circle">
