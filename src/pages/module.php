@@ -46,14 +46,14 @@ if (session_status() == PHP_SESSION_NONE) {   //démarre la session si elle ne l
         <section>
             <img src="../images/Carte IUT.png" alt="Carte IUT" usemap="#IUTmap">
             <map name="IUTmap">
-                <area alt="BA1" title="BA1" onclick="showEnigme()" coords="245,97,285,253" shape="rect">
-                <area alt="BA2" title="BA2" onclick="showEnigme()" coords="232,255,360,256,358,381,282,381,283,291,235,290" shape="poly">
-                <area alt="BA3" title="BA3" onclick="showEnigme()" coords="362,93,725,285" shape="rect">
-                <area alt="BA4" title="BA4" onclick="showEnigme()" coords="72,457,218,465,221,393,168,390,156,379,141,380,99,389" shape="poly">
-                <area alt="BA5" title="BA5" onclick="showEnigme()" coords="480,340,480,376,534,379,532,424,669,429,670,383,621,375,620,345" shape="poly">
-                <area alt="BA6" title="BA6" onclick="showEnigme()" coords="420,434,60" shape="circle">
-                <area alt="BA7" title="BA7" onclick="showEnigme()" coords="534,476,691,522" shape="rect">
-                <area alt="BA8" title="BA8" onclick="showEnigme()" coords="333,493,340,493,340,521,220,519,220,491,238,491,238,461,333,463,333,493" shape="poly">
+                <area alt="BA1" title="BA1" onclick="showEnigme1()" coords="245,97,285,253" shape="rect">
+                <area alt="BA2" title="BA2" onclick="showEnigme2()" coords="232,255,360,256,358,381,282,381,283,291,235,290" shape="poly">
+                <area alt="BA3" title="BA3" onclick="showEnigme3()" coords="362,93,725,285" shape="rect">
+                <area alt="BA4" title="BA4" onclick="showEnigme4()" coords="72,457,218,465,221,393,168,390,156,379,141,380,99,389" shape="poly">
+                <area alt="BA5" title="BA5" onclick="showEnigme5()" coords="480,340,480,376,534,379,532,424,669,429,670,383,621,375,620,345" shape="poly">
+                <area alt="BA6" title="BA6" onclick="showEnigme6()" coords="420,434,60" shape="circle">
+                <area alt="BA7" title="BA7" onclick="showEnigme7()" coords="534,476,691,522" shape="rect">
+                <area alt="BA8" title="BA8" onclick="showEnigme8()" coords="333,493,340,493,340,521,220,519,220,491,238,491,238,461,333,463,333,493" shape="poly">
             </map>
             <article id="enigme">
             </article>
