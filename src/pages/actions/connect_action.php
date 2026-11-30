@@ -1,27 +1,27 @@
 <?php 
-session_start();   
+session_start();
 
-if (isset($_POST['login'] ) && isset($_POST['mdp']) && isset($_POST['captcha'])) {  
+if (isset($_POST['login'] ) && isset($_POST['mdp']) && isset($_POST['captcha'])) {
 
-  
-    $bon = isset($_SESSION['captcha']) && strtoupper(trim($_POST['captcha'])) == $_SESSION['captcha'];
-    unset($_SESSION['captcha']);   
+    $bon = isset($_SESSION['captcha']) && strtoupper(trim($_POST['captcha'])) == $_SESSION['captcha']; //strtoupper = texte en majuscule, trim = pas d'espace entre texte
+    
     if (!$bon) {
         header("Location: ../connexion.php?error=captcha");
         exit;
     }
-
     
     $login = $_POST['login'];
     $password = md5($_POST['mdp']); 
      
     if ($login == 'adminweb' && $_POST['mdp'] == 'adminweb'){
+        unset($_SESSION['captcha']);   // unset = supprime la variable
         $_SESSION['login'] = $login;
         $_SESSION['password'] = $password;
         header('Location: ../adminweb.php');
         exit;
     }
     if ($login == 'adminsys' && $_POST['mdp'] == 'adminsys'){
+        unset($_SESSION['captcha']); 
         $_SESSION['login'] = $login;
         $_SESSION['password'] = $password;
         header("Location: ../adminsys.php");
@@ -41,11 +41,11 @@ if (isset($_POST['login'] ) && isset($_POST['mdp']) && isset($_POST['captcha']))
         $result = $stmt->get_result();
         $nom = $result->fetch_assoc();
     } catch (mysqli_sql_exception $erreur) {
-        header("Location: ../connexion.php?error=bdd");   
-        exit;   
-    } 
+        header("Location: ../connexion.php?error=bdd");
+        exit;
+    }
     if ($nom['mail'] ==  $login){
- 
+        unset($_SESSION['captcha']);  
         $_SESSION['login'] = $nom['nom'];
         $_SESSION['password'] = $password;
         header('Location: ../user.php');
