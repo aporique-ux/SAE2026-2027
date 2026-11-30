@@ -8,7 +8,7 @@ function showEnigme1() {
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 321
 
 function showEnigme2() {
     document.getElementById("enigme").innerHTML = `
@@ -20,19 +20,19 @@ function showEnigme2() {
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 63
 
 function showEnigme3() {
     document.getElementById("enigme").innerHTML = `
-    <h2>Énigme 3 : Les trois interrupteurs</h2>
-    <p>Dans une pièce, il y a trois interrupteurs. Dans une autre pièce fermée, il y a une ampoule. Un seul interrupteur commande l'ampoule. Tu peux manipuler les interrupteurs autant que tu veux, mais tu ne peux entrer qu'une seule fois dans la pièce de l'ampoule. Comment trouver le bon interrupteur ?</p>
+    <h2>Énigme 3 : Les billes</h2>
+    <p>Lucas possède 24 billes. Il donne un tiers de ses billes à son frère, puis il perd 4 billes pendant une partie. Combien de billes lui reste-t-il ?</p>
     <form action="resultat.php" method="get">
         <label for="reponse3">Votre réponse</label>
-        <input id="reponse3" name="reponse3" type="text" required>
+        <input id="reponse3" name="reponse3" type="number" required>
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 12
 
 function showEnigme4() {
     document.getElementById("enigme").innerHTML = `
@@ -44,7 +44,7 @@ function showEnigme4() {
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 20
 
 function showEnigme5() {
     document.getElementById("enigme").innerHTML = `
@@ -56,7 +56,7 @@ function showEnigme5() {
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 36
 
 function showEnigme6() {
     document.getElementById("enigme").innerHTML = `
@@ -68,19 +68,19 @@ function showEnigme6() {
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 17
 
 function showEnigme7() {
     document.getElementById("enigme").innerHTML = `
-    <h2>Énigme 7 : Les pièces</h2>
-    <p>Tu possèdes 8 pièces identiques en apparence. Une seule est plus lourde que les autres. Avec une balance à deux plateaux, comment trouver la pièce plus lourde en seulement deux pesées ?</p>
+    <h2>Énigme 7 : Le code secret</h2>
+    <p>Un code est composé de deux chiffres différents. Leur somme vaut 11 et leur différence vaut 3. Quel est le plus grand des deux chiffres ?</p>
     <form action="resultat.php" method="get">
         <label for="reponse7">Votre réponse</label>
-        <input id="reponse7" name="reponse7" type="text" required>
+        <input id="reponse7" name="reponse7" type="number" required>
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 7
 
 function showEnigme8() {
     document.getElementById("enigme").innerHTML = `
@@ -92,4 +92,4 @@ function showEnigme8() {
         <button type="submit">Valider la réponse</button>
     </form>
 `;
-}
+}// Réponse : 7
