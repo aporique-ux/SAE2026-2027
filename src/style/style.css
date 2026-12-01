@@ -1,8 +1,5 @@
-/* Style général du site MasterLag */
-
-/* Pour changer l'ambiance, modifiez seulement la ligne --accent */
 :root {
-    --accent: #def65c;   /* violet */
+    --accent: #def65c; 
 }
 
 * {
@@ -23,10 +20,10 @@ body {
 
 /* ----- En-tête (plein, pas transparent) ----- */
 header {
-    background: url(header.png) center / cover no-repeat;   /* MODIFIÉ */
+    background: url(header.png) center / cover no-repeat;  
     background-color: #0b0d14;
-    height: 190px;   /* MODIFIÉ */
-    padding: 0;   /* MODIFIÉ */
+    height: 190px;  
+    padding: 0;  
     border-bottom: 3px solid var(--accent);
 }
 
