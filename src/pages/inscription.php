@@ -50,7 +50,7 @@ $code = $_SESSION['captcha'];   //on affiche toujours le code de la session
             } elseif ($erreur == 'invalid_mail') {
                 $message = "L'adresse mail n'est pas valide";
             } elseif ($erreur == 'weak_psw'){
-                $message = "Mot de passe trop faible, le mdp doit contenir au moin une lettre maj, une lettre min, un chiffre, un charactére spécial et doit faire à minimat 8 charactéres.";
+                $message = "Mot de passe trop faible, le mot de passe doit contenir au moins une lettre majuscule, une lettre minuscule, un chiffre, un caractère spécial et doit faire au minimum 8 caractères.";
             } elseif ($erreur == 'captcha') { 
                 $message = "Code de vérification incorrect.";  
             }else {
