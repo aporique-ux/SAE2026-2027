@@ -5,6 +5,18 @@ function outOfTime() {
 `;
 }
 
+function startTimer() {
+    let timeLeft = 30; // 30 secondes
+    const timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").innerHTML = timeLeft + "s";
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            outOfTime();
+        }
+    }, 1000);
+}
+
 function showEnigme1() {
     document.getElementById("enigme").innerHTML = `
     <h2>Énigme 1 : Le code du coffre</h2>
@@ -14,8 +26,9 @@ function showEnigme1() {
         <input id="reponse1" name="reponse1" type="text" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 321
 
 function showEnigme2() {
@@ -27,8 +40,9 @@ function showEnigme2() {
         <input id="reponse2" name="reponse2" type="text" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 63
 
 function showEnigme3() {
@@ -40,8 +54,9 @@ function showEnigme3() {
         <input id="reponse3" name="reponse3" type="number" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 12
 
 function showEnigme4() {
@@ -53,8 +68,9 @@ function showEnigme4() {
         <input id="reponse4" name="reponse4" type="text" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 20
 
 function showEnigme5() {
@@ -66,8 +82,9 @@ function showEnigme5() {
         <input id="reponse5" name="reponse5" type="text" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 36
 
 function showEnigme6() {
@@ -79,8 +96,9 @@ function showEnigme6() {
         <input id="reponse6" name="reponse6" type="text" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 17
 
 function showEnigme7() {
@@ -92,8 +110,9 @@ function showEnigme7() {
         <input id="reponse7" name="reponse7" type="number" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 7
 
 function showEnigme8() {
@@ -105,6 +124,7 @@ function showEnigme8() {
         <input id="reponse8" name="reponse8" type="text" required>
         <button type="submit">Valider la réponse</button>
     </form>
+    <p id="timer">30s</p>
 `;
-    setTimeout(outOfTime, 30000); // 30 secondes
+    startTimer();
 }// Réponse : 7
