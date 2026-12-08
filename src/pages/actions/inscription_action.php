@@ -1,57 +1,66 @@
 <?php
-if(isset($_POST['nom'], $_POST['mdp1'],$_POST['mdp2'],$_POST['email'])){
+session_start(); 
+if (isset($_POST['nom'], $_POST['mdp1'], $_POST['mdp2'], $_POST['email'], $_POST['captcha'])) {   // MODIFIÉ : on attend aussi le captcha
 
-    if($_POST['mdp1'] != $_POST['mdp2']){
-        header('Location: ../inscription.php?error=different_mdp');
+    $login = trim($_POST['nom']);    
+    $email = trim($_POST['email']);
+
+    
+    if ($login === '' || $email === '' || $_POST['mdp1'] === '') {
+        header('Location: ../inscription.php?error=no_input');
         exit;
     }
 
-    if(estComplexe($_POST['mdp1']) == 0){
-        header('Location: ../inscription.php?error=weak_psw');
+    $bon = isset($_SESSION['captcha']) && strtoupper(trim($_POST['captcha'])) == $_SESSION['captcha'];
+    if (!$bon) {
+        header('Location: ../inscription.php?error=captcha');
         exit;
     }
 
-    if(filter_var($_POST['email'], FILTER_VALIDATE_EMAIL) == 0){
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {  
         header('Location: ../inscription.php?error=invalid_mail');
         exit;
     }
 
-    $password = md5($_POST['mdp1']);
-    $login = $_POST['nom'];
-    
-    try {  
-        $connexion=mysqli_connect("localhost","admin","SAE26");
-        $base = "SAE";
-        $table = "utilisateurs";
-        $db = mysqli_select_db($connexion,$base);
-
-        $mysqli = new mysqli('localhost','admin','SAE26',$base);
-
-        $stmt= $mysqli->prepare("SELECT * FROM $table WHERE nom = ? or mail = ?;");
-        $stmt->bind_param('ss', $login, $_POST['email']);
+    try {
+        $mysqli = new mysqli('localhost', 'admin', 'SAE26', 'SAE');
+        $stmt = $mysqli->prepare("SELECT nom FROM utilisateurs WHERE nom = ? OR mail = ?");
+        $stmt->bind_param('ss', $login, $email);
         $stmt->execute();
-        $result = $stmt->get_result();
-
-        $nom = $result->fetch_assoc();
-        if ($nom['nom'] ==  $login){
+        if ($stmt->get_result()->num_rows > 0) {              // vérifie si nom ou mail déjà existant
             header('Location: ../inscription.php?error=already_used');
             exit;
-        } else {
-            $stmt = $mysqli->prepare("INSERT INTO `utilisateurs` (`nom`, `password`,`mail`) VALUES (?, ?, ?)");
-            $stmt->bind_param('sss', $login,$password,$_POST['email']);
-            $stmt->execute();
-            session_start();
-            $_SESSION['login'] = $login;
-            $_SESSION['password'] = $password;
-            header('Location: ../user.php');
-            exit;
-            }
-    } catch (mysqli_sql_exception $erreur) { 
-        header('Location: ../inscription.php?error=bdd'); 
-        exit; 
-    }  
+        }
 
-}else{
+        if ($_POST['mdp1'] != $_POST['mdp2']) {
+            header('Location: ../inscription.php?error=different_mdp');
+            exit;
+        }
+        if (!estComplexe($_POST['mdp1'])) {
+            header('Location: ../inscription.php?error=weak_psw');
+            exit;
+        }
+
+        $password = md5($_POST['mdp1']);
+        $stmt = $mysqli->prepare("INSERT INTO utilisateurs (nom, password, mail) VALUES (?, ?, ?)");
+        $stmt->bind_param('sss', $login, $password, $email);
+        $stmt->execute();
+    } catch (mysqli_sql_exception $erreur) {
+        if ($erreur->getCode() == 1062) {        //code officiel d'SQL pour UNIQUE()
+            header('Location: ../inscription.php?error=already_used');
+        } else {
+            header('Location: ../inscription.php?error=bdd');
+        }
+        exit;
+    }
+
+    unset($_SESSION['captcha']);
+    session_regenerate_id(true); //nouveau identifiant de session après l'inscription
+    $_SESSION['login'] = $login;    
+    header('Location: ../user.php');
+    exit;
+
+} else {
     header('Location: ../inscription.php?error=no_input');
     exit;
 }
@@ -59,7 +68,7 @@ if(isset($_POST['nom'], $_POST['mdp1'],$_POST['mdp2'],$_POST['email'])){
 
 function estComplexe($password) {
     // Vérifie : minuscule, majuscule, chiffre, caractère spécial, longueur >= 8
-    $pattern = '/^(?=.*?[a-z])(?=.*?[A-Z])(?=.*?[#?!@$%^&*-]).{8,}$/';
+    $pattern = '/^(?=.*?[a-z])(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/';
     return preg_match($pattern, $password) === 1;
 }
 
