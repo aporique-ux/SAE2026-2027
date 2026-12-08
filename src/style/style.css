@@ -249,3 +249,23 @@ footer hr {
     border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+/* Case "Voir le mot de passe" */
+form label.voir-mdp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+form label.voir-mdp input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--accent);
+}
