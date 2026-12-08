@@ -59,8 +59,7 @@ if (session_status() == PHP_SESSION_NONE) {   //démarre la session si elle ne l
                 <area alt="BA7" title="BA7" href="enigme.php?n=7" target="cadre" onclick="descendreVersLeJeu()" coords="534,476,691,522" shape="rect">
                 <area alt="BA8" title="BA8" href="enigme.php?n=8" target="cadre" onclick="descendreVersLeJeu()" coords="333,493,340,493,340,521,220,519,220,491,238,491,238,461,333,463,333,493" shape="poly">
             </map>
-            <article id="enigme">
-            </article>
+            <iframe name="cadre" id="cadre" src="enigme.php" title="Zone de jeu"></iframe>
         </section>
     </main>
 
