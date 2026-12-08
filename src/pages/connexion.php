@@ -58,5 +58,6 @@ $code = $_SESSION['captcha'];   //on affiche toujours le code de la session
 
 
     </main>
+    <script src="../scripts/voirmdp.js"></script>
 
 <?php include "../parts/bottom.html";  ?>
