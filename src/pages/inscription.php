@@ -53,6 +53,8 @@ $code = $_SESSION['captcha'];   //on affiche toujours le code de la session
                 $message = "Mot de passe trop faible, le mot de passe doit contenir au moins une lettre majuscule, une lettre minuscule, un chiffre, un caractère spécial et doit faire au minimum 8 caractères.";
             } elseif ($erreur == 'captcha') { 
                 $message = "Code de vérification incorrect.";  
+            } elseif ($erreur == 'already_used') {
+                $message = "Votre adresse e-mail ou votre identifiant est déjà utilisé.";
             }else {
                 $message = "Une erreur est survenue.";
             }
