@@ -44,6 +44,10 @@ if (session_status() == PHP_SESSION_NONE) {   //démarre la session si elle ne l
 
     <main>
         <section>
+            <article>
+                <h2>Évadez-vous de l'IUT !</h2>
+                <p>Vous venez d'entrer à l'IUT de Vélizy et les portes se sont verrouillées derrière vous. Pour sortir, il faut résoudre les 8 énigmes cachées dans les bâtiments. Cliquez sur un bâtiment du plan, trouvez la porte sur la photo, puis résolvez l'énigme avant la fin du temps.</p>
+            </article>
             <img src="../images/Carte IUT.png" alt="Carte IUT" usemap="#IUTmap">
             <map name="IUTmap">
                 <area alt="BA1" title="BA1" onclick="showEnigme1()" coords="245,97,285,253" shape="rect">
