@@ -27,6 +27,11 @@ $code = $_SESSION['captcha'];   //on affiche toujours le code de la session
                     <label for="mdp2">Confirmer le mot de passe</label>
                     <input id="mdp2" name="mdp2" type="password" required>
 
+                    <label class="voir-mdp">
+                    <input type="checkbox" id="voirmdp" onclick="afficherMdp()">
+                    Voir le mot de passe
+                    </label>
+
                     <label for="captcha">Recopiez ce code : <strong><?= $code ?></strong></label>
                     <input id="captcha" name="captcha" type="text" maxlength="6" autocomplete="off" required> 
 
@@ -63,5 +68,6 @@ $code = $_SESSION['captcha'];   //on affiche toujours le code de la session
 
         ?>
     </main>
+    <script src="../scripts/voirmdp.js"></script>
 
 <?php include "../parts/bottom.html";  ?>
