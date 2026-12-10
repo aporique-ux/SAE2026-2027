@@ -34,21 +34,16 @@ if (isset($enigmes[$n])) {
     if (isset($_SESSION['faites'][$n])) {
         $etape = 'deja';
 
-    } elseif ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_SESSION['debut'])) {
-        //le joueur envoie sa réponse
+    } elseif (isset($_POST['reponse']) && isset($_SESSION['debut'])) {
+        //le joueur envoie sa réponse (ou le temps est fini et le formulaire part tout seul)
         $etape = 'resultat';
-        $reponse = "";
-        if (isset($_POST['reponse'])) {
-            $reponse = trim($_POST['reponse']);   //trim enlève les espaces
-        }
+        $reponse = trim($_POST['reponse']);   //trim enlève les espaces
 
         $duree = time() - $_SESSION['debut'];   //temps passé depuis le début
-        if ($duree > $e['temps'] + 2) {   //2 secondes de marge
+        if ($duree >= $e['temps']) {
             $raison = "Temps écoulé.";
         } elseif ($reponse == $e['reponse']) {
             $reussi = true;
-        } elseif ($duree >= $e['temps']) {   //le formulaire est parti tout seul
-            $raison = "Temps écoulé.";
         } else {
             $raison = "Mauvaise réponse.";
         }
