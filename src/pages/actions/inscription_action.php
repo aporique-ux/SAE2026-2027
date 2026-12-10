@@ -5,6 +5,12 @@ if (isset($_POST['nom'], $_POST['mdp1'], $_POST['mdp2'], $_POST['email'], $_POST
     $login = trim($_POST['nom']);    
     $email = trim($_POST['email']);
 
+    //on interdit de s'inscrire avec le nom d'un admin
+    if ($login == 'adminweb' || $login == 'adminsys') {
+        header('Location: ../inscription.php?error=already_used');
+        exit;
+    }
+
     
     if ($login === '' || $email === '' || $_POST['mdp1'] === '') {
         header('Location: ../inscription.php?error=no_input');
