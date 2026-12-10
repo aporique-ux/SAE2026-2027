@@ -296,3 +296,31 @@ body.cadre img {
     font-weight: 700;
     color: var(--accent);
 }
+
+
+.plan {
+    position: relative;    
+    display: inline-block;  
+}
+
+.plan img {
+    display: block;
+}
+
+.batiment {
+    position: absolute;
+    pointer-events: none;    /* le clic passe à travers */
+}
+
+.gris {
+    background: rgba(128, 128, 128, 0.6);   /* gris */
+}
+
+/* après .gris pour que le vert gagne */
+.fait {
+    background: rgba(40, 180, 70, 0.6);     /* vert */
+}
+
+.rond {
+    border-radius: 50%;      /* cercle pour BA6 */
+}
