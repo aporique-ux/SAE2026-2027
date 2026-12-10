@@ -5,14 +5,26 @@ function afficherMdp() {
     const checkbox = document.getElementById('voirmdp');
 
     if (mdp) {
-        mdp.type = checkbox.checked ? 'text' : 'password';
+        if (checkbox.checked) {
+            mdp.type = 'text';
+        } else {
+            mdp.type = 'password';
+        }
     }
 
     if (mdp1) {
-        mdp1.type = checkbox.checked ? 'text' : 'password';
+        if (checkbox.checked) {
+            mdp1.type = 'text';
+        } else {
+            mdp1.type = 'password';
+        }
     }
 
     if (mdp2) {
-        mdp2.type = checkbox.checked ? 'text' : 'password';
+        if (checkbox.checked) {
+            mdp2.type = 'text';
+        } else {
+            mdp2.type = 'password';
+        }
     }
 }
