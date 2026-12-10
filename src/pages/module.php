@@ -2,6 +2,19 @@
 if (session_status() == PHP_SESSION_NONE) {   //démarre la session si elle ne l'est pas déjà
     session_start();
 }
+
+//couleur de chaque bâtiment sur le plan : "reussi"(vert), "rate"(rouge) ou rien
+$etat = [];
+for ($i = 1; $i <= 8; $i++) {
+    $etat[$i] = "";
+    if (isset($_SESSION['faites'][$i])) {
+        if ($_SESSION['faites'][$i] == 'ok') {
+            $etat[$i] = "reussi";
+        } else {
+            $etat[$i] = "rate";
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
