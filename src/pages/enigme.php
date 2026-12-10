@@ -123,6 +123,9 @@ if ($etape == 'accueil') {
     if (!isset($_SESSION['en_cours'])) {
         //pas de bouton Quitter si le joueur est enfermé
         echo "<form action='enigme.php' method='get'><button type='submit'>Quitter</button></form>";
+    } else {
+        //le joueur est enfermé : on lui explique pourquoi il n'y a pas de Quitter
+        echo "<p>Vous avez déjà commencé cette énigme : il faut la terminer pour pouvoir sortir.</p>";
     }
 
 } elseif ($etape == 'question') {
