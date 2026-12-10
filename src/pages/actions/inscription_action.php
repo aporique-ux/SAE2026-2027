@@ -74,7 +74,7 @@ if (isset($_POST['nom'], $_POST['mdp1'], $_POST['mdp2'], $_POST['email'], $_POST
 
 function estComplexe($password) {
     // Vérifie : minuscule, majuscule, chiffre, caractère spécial, longueur >= 8
-    $pattern = '/^(?=.*?[a-z])(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/';
+    $pattern = '/^(?=.*?[a-z])(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[#?!@$%^&*.-]).{8,}$/';
     return preg_match($pattern, $password) === 1;
 }
 
