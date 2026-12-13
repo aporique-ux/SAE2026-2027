@@ -148,7 +148,7 @@ body > p a {
 form {
     display: flex;
     flex-direction: column;
-    gap: 5çpx;
+    gap: 5px;
 }
 
 form label {
