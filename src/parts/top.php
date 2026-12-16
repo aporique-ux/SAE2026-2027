@@ -9,6 +9,8 @@ if (session_status() == PHP_SESSION_NONE) {   //démarre la session si elle ne l
     <meta charset="UTF-8">
     <title>MasterLag</title>
     <link href="../style/style.css" rel="stylesheet" type="text/css">
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    <link rel="apple-touch-icon" href="../images/favicon-180.png">
 </head>
 
 <body>
